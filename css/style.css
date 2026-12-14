@@ -50,7 +50,7 @@
 
 /* ---------- 2. BASE ---------- */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; /* altura do cabeçalho fixo + folga */; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--noite); color: var(--texto);
   font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased;
@@ -65,8 +65,8 @@ p { margin: 0; }
 /* link "pular para o conteúdo": escondido até receber o foco */
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--marfim); color: var(--noite); padding: 8px 16px; }
 .skip:focus { left: 8px; }
-/* trava a rolagem do fundo quando o menu do celular está aberto */
-body.menu-aberto { overflow: hidden; }
+/* com o menu aberto, o botão flutuante do WhatsApp some */
+body.menu-aberto .wa { opacity: 0; visibility: hidden; pointer-events: none; }
 
 
 /* ---------- 3. PEÇAS COMUNS ---------- */
@@ -109,7 +109,14 @@ body.menu-aberto { overflow: hidden; }
 
 
 /* ---------- 4. CABEÇALHO ---------- */
-.top { position: relative; z-index: 20; padding-block: var(--s2); border-bottom: 1px solid var(--linha); }
+/* Cabeçalho FIXO: sticky + top:0 gruda a barra no topo ao rolar.
+   Fundo translúcido com desfoque. z-index 20 fica acima da folha do menu (15). */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  padding-block: var(--s2); border-bottom: 1px solid var(--linha);
+  background: rgb(11 20 38 / .86);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
 .top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s3); }
 .top nav { display: flex; gap: var(--s4); }
 .top nav:last-of-type { justify-content: flex-end; }
@@ -379,8 +386,12 @@ dialog[open] { animation: pop 240ms var(--ease); }
 @media (max-height: 520px) and (orientation: landscape) {
   :root { --s6: 56px; --s5: 40px; }
   .duo { max-width: 380px; }
-  .menu-sheet { justify-content: flex-start; padding-top: 80px; }
-  .menu-sheet li a { min-height: 48px; font-size: 24px; }
+  .top { padding-block: 6px; }
+  .top .logo img { height: 34px; }
+  html { scroll-padding-top: 72px; }
+  .menu-sheet { justify-content: flex-start; padding-top: 72px; }
+  .menu-sheet { gap: var(--s2); }
+  .menu-sheet li a { min-height: 44px; font-size: 22px; }
 }
 
 /* Telas bem estreitas (até 380px): categorias em uma coluna */

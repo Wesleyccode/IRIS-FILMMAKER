@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!--
+  IRIS FILMMAKER · index.html
+  Estrutura da página (só conteúdo; o visual está em css/style.css e o
+  comportamento em js/main.js):
+    cabeçalho > sobre > categorias > trabalhos > serviços > contato > rodapé
+  + botão flutuante do WhatsApp e o lightbox (foto/vídeo ampliado).
+  Para trocar o número do WhatsApp, procure por "wa.me/" (aparece nos botões).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iris Filmmaker: filmagem e fotografia de ensaios, festas e marcas</title>
+<meta name="claude:search" content="Landing page escura de uma filmmaker e fotógrafa: abertura com duas fotos sobrepostas e um adesivo de câmera, categorias com aglomerado de fotos, galeria por categoria com vídeos rodando, pacotes num painel, contato com adesivo de mão segurando câmera e botão de WhatsApp. Portfólio em azul-marinho e azul acinzentado com estilo de colagem.">
+<meta name="description" content="Iris Kethelen filma e fotografa gestação, ensaios de casal, aniversários e marcas. Veja os trabalhos, os pacotes e fale com ela pelo WhatsApp.">
+<meta name="theme-color" content="#0b1426">
+<!-- Capa do link (Open Graph / Twitter): a imagem que aparece no WhatsApp,
+     Instagram e redes quando alguém compartilha o site.
+     IMPORTANTE: ao publicar (ex.: GitHub Pages), troque "img/og-capa.jpg" e
+     og:url pelo endereço completo, ex.: https://usuario.github.io/iris/img/og-capa.jpg
+     (as redes só leem a imagem por URL absoluta). Tamanho da imagem: 1200x630. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Íris Filmakker">
+<meta property="og:title" content="Íris Filmakker · Filmagem e fotografia">
+<meta property="og:description" content="Gestação, ensaios, festas e marcas. Vídeos e fotos editadas, do roteiro à entrega. Veja os trabalhos e fale com a Iris.">
+<!-- <meta property="og:url" content="https://endereco-do-site/"> : descomente quando o site tiver endereço -->
+<meta property="og:image" content="img/og-capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa do site da Íris Filmakker com a logo, a foto da Iris e a frase Cada história pede um olhar próprio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Íris Filmakker · Filmagem e fotografia">
+<meta name="twitter:description" content="Gestação, ensaios, festas e marcas. Vídeos e fotos editadas, do roteiro à entrega.">
+<meta name="twitter:image" content="img/og-capa.jpg">
+
+<link rel="icon" href="img/logo-marca-marfim.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Ícones reais (Simple Icons), definidos uma vez e reutilizados com <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm.8 2 8.2 6 8.2-6H3.8zM20 8.6l-8 5.9-8-5.9V17h16V8.6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z"/></symbol>
+</svg>
+
+<a class="skip" href="#sobre">Pular para o conteúdo</a>
+
+<!-- ============ CABEÇALHO: menu dos dois lados da logo ============ -->
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Seções"><a href="#sobre">Sobre</a><a href="#categorias">Categorias</a><a href="#trabalhos">Trabalhos</a></nav>
+    <a class="logo" href="#sobre" aria-label="Íris Filmakker, voltar ao início">
+      <img src="img/logo-marca-marfim.png" alt="" width="631" height="478">
+      <span class="logo__nome" aria-hidden="true"><b>ÍRIS</b><small>FILMAKKER</small></span>
+    </a>
+    <nav aria-label="Contratar"><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
+    <!-- só no celular -->
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="tres" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Menu do celular (folha em tela cheia) -->
+<div class="menu-sheet" id="menu" aria-label="Menu">
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#categorias">Categorias</a></li>
+    <li><a href="#trabalhos">Trabalhos</a></li>
+    <li><a href="#servicos">Serviços e pacotes</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="btn" href="https://wa.me/5581993697338?text=Ol%C3%A1%2C%20Iris!%20Conheci%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20produ%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Entre em contato</a>
+</div>
+
+<main>
+  <!-- ============ 1. SOBRE: retrato + Iris filmando, sobrepostos ============ -->
+  <section class="section about" id="sobre" aria-labelledby="sobre-h">
+    <div class="wrap">
+      <div class="duo">
+        <figure class="a"><img src="img/iris.jpg" alt="Retrato em preto e branco da Iris Kethelen" width="880" height="1100"></figure>
+        <figure class="b"><img src="img/iris-filmando.jpg" alt="Iris filmando o bolo de uma festa infantil com o celular no estabilizador" width="332" height="366"></figure>
+        <img class="adesivo duo__adesivo" style="--tilt:-9deg" src="img/adesivo-camera-estrela.webp" alt="" width="520" height="329">
+      </div>
+      <div class="enter">
+        <p class="eyebrow">Sobre mim</p>
+        <h1 class="h1" id="sobre-h">Oi! Eu sou a Iris, filmmaker e fotógrafa.</h1>
+        <div class="rule"></div>
+        <p class="lead">Filmo e fotografo gestações, ensaios de casal, aniversários e vídeos para marcas. Cada pessoa, cada casal e cada marca tem a sua identidade, e o meu trabalho é traduzir isso em imagem.</p>
+        <p class="sign">Não é só sobre gravar. É sobre criar.</p>
+        <div class="actions">
+          <a class="btn" data-contato href="https://wa.me/5581993697338?text=Ol%C3%A1%2C%20Iris!%20Conheci%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20produ%C3%A7%C3%A3o." target="_blank" rel="noopener">Entre em contato</a>
+          <a class="link" href="#trabalhos">Ver trabalhos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. CATEGORIAS + aglomerado de fotos ============ -->
+  <section class="section band cats" id="categorias" aria-labelledby="cat-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">O que eu faço</p>
+        <h2 class="h2" id="cat-h">Cada história pede um olhar próprio.</h2>
+        <div class="rule"></div>
+        <div class="grid2">
+          <div class="cat">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="9" r="4.5"/><path d="M14 38V24c0-5 3-9 6-9s4 2 4 4c4 1 6 4 6 8s-3 7-7 7"/><path d="M14 30h7"/></svg>
+            <h3>Gestação</h3><p>Ensaio da espera, chá revelação e chá de bebê.</p>
+          </div>
+          <div class="cat">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="24" r="9"/><circle cx="25" cy="24" r="9"/><path d="M22 10l3-5 3 5-3 3z"/></svg>
+            <h3>Ensaios e casais</h3><p>Ensaio pessoal, noivado e pré-wedding.</p>
+          </div>
+          <div class="cat">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="13" rx="7" ry="8.5"/><ellipse cx="27" cy="16" rx="6" ry="7.5"/><path d="M15 21.5l-1 2h2zM27 23.5l-1 2h2zM15 23.5c0 5 3 7 3 14M27 25.5c0 4-2 6-2 12"/></svg>
+            <h3>Festas</h3><p>Aniversários e casamentos, da decoração aos abraços.</p>
+          </div>
+          <div class="cat">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="24" height="18" rx="3"/><path d="M28 18l8-5v16l-8-5"/><circle cx="12" cy="7" r="3"/><circle cx="21" cy="7" r="3"/></svg>
+            <h3>Marcas</h3><p>Vídeos de produto, serviço e conteúdo para redes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cluster">
+        <a class="c1" href="#gestacao"><img src="img/cl-gestacao.jpg" alt="Casal no campo segurando o ultrassom do bebê" width="760" height="560" loading="lazy"><span class="tag">Gestação</span></a>
+        <a class="c3" href="#festas"><img src="img/cl-festa.jpg" alt="Menina de vestido rosa sorrindo na festa de 3 anos" width="620" height="520" loading="lazy"><span class="tag">Festas</span></a>
+        <a class="c2" href="#ensaios"><img src="img/cl-ensaio.jpg" alt="Casal dançando no gramado em frente a uma casa de fazenda" width="560" height="700" loading="lazy"><span class="tag">Ensaios</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. TRABALHOS: galeria por categoria, com os vídeos ============ -->
+  <section class="section" id="trabalhos" aria-labelledby="trab-h">
+    <div class="wrap">
+      <div class="gallery-head">
+        <div>
+          <p class="eyebrow">Trabalhos</p>
+          <div class="gallery-head__titulo">
+            <h2 class="h2" id="trab-h">Trabalhos recentes</h2>
+            <img class="adesivo" style="--tilt:8deg" src="img/adesivo-claquete.webp" alt="" width="360" height="422" loading="lazy">
+          </div>
+        </div>
+        <p>Toque em uma foto para ver maior. Os vídeos rodam sem som aqui; abertos, tocam com som.</p>
+      </div>
+
+      <div class="chapter" id="gestacao">
+        <div class="chapter-head"><h3>Gestação e chá revelação</h3><span>1 vídeo e 3 fotos</span></div>
+        <div class="tiles">
+          <button class="tile is-video" type="button" data-video="video/gestacao.mp4" aria-label="Abrir o vídeo de gestação, 37 segundos"><video src="video/gestacao.mp4#t=27" poster="video/gestacao.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="badge"><i></i>0:37</span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
+          <button class="tile" type="button" data-full="img/g-gest-1-full.jpg"><img src="img/g-gest-1.jpg" alt="O pai segura o ultrassom e as botinhas do bebê nas costas da mãe" width="640" height="800" loading="lazy"></button>
+          <button class="tile" type="button" data-full="img/g-gest-2-full.jpg"><img src="img/g-gest-2.jpg" alt="Botinhas de bebê ao lado das imagens do ultrassom" width="640" height="800" loading="lazy"></button>
+          <button class="tile" type="button" data-full="img/g-gest-3-full.jpg"><img src="img/g-gest-3.jpg" alt="Gestante de renda branca com as mãos na barriga, em preto e branco" width="640" height="800" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="chapter" id="ensaios">
+        <div class="chapter-head"><h3>Ensaios pessoais e de casal</h3><span>4 fotos</span></div>
+        <div class="tiles">
+          <button class="tile" type="button" data-full="img/g-ens-1-full.jpg"><img src="img/g-ens-1.jpg" alt="Rapaz encostado na coluna da varanda ao pôr do sol" width="640" height="800" loading="lazy"></button>
+          <button class="tile" type="button" data-full="img/g-ens-2-full.jpg"><img src="img/g-ens-2.jpg" alt="Casal dançando no gramado" width="640" height="800" loading="lazy"></button>
+          <button class="tile" type="button" data-full="img/g-ens-3-full.jpg"><img src="img/g-ens-3.jpg" alt="Rapaz sentado no banco de madeira da varanda" width="640" height="800" loading="lazy"></button>
+          <button class="tile" type="button" data-full="img/g-ens-4-full.jpg"><img src="img/g-ens-4.jpg" alt="Rapaz sentado na escada da varanda, sorrindo" width="640" height="800" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="chapter" id="festas">
+        <div class="chapter-head"><h3>Festas infantis</h3><span>1 vídeo e 3 fotos</span></div>
+        <div class="tiles">
+          <button class="tile is-video" type="button" data-video="video/helena.mp4" aria-label="Abrir o vídeo da festa da Helena, 55 segundos"><video src="video/helena.mp4#t=38" poster="video/helena.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="badge"><i></i>0:55</span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
+          <button class="tile" type="button" data-full="img/g-fes-1-full.jpg"><img src="img/g-fes-1.jpg" alt="Mãe e filha diante do bolo de aniversário" width="640" height="800" loading="lazy"></button>
+          <button class="tile" type="button" data-full="img/g-fes-2-full.jpg"><img src="img/g-fes-2.jpg" alt="Bolo de 3 anos com tema de princesas" width="640" height="800" loading="lazy"></button>
+          <button class="tile" type="button" data-full="img/g-fes-3-full.jpg"><img src="img/g-fes-3.jpg" alt="Família reunida na festa, entre balões" width="640" height="800" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. SERVIÇOS E PACOTES: painel com quatro colunas ============ -->
+  <section class="section band" id="servicos" aria-labelledby="serv-h">
+    <div class="wrap">
+      <div class="servicos-head">
+        <div><p class="eyebrow">Serviços e pacotes</p><h2 class="h2" id="serv-h">Escolha um ponto de partida.</h2></div>
+        <p>Os valores mudam com a data, o local e o tamanho do evento. Toque em "Consultar valor" e a Iris responde pelo WhatsApp.</p>
+      </div>
+      <div class="plans">
+        <article class="plan plan--destaque">
+          <p class="plan__tipo">Para começar <span class="plan__selo">Mais pedido</span></p>
+          <h3>Essencial</h3><p>O começo de toda história.</p>
+          <ul><li>1 filme completo</li><li>10 fotos editadas</li></ul>
+          <div class="plan__rodape"><span class="plan__preco">Sob consulta</span><a class="link" href="https://wa.me/5581993697338?text=Ol%C3%A1%2C%20Iris!%20Quero%20saber%20o%20valor%20do%20pacote%20Essencial." target="_blank" rel="noopener">Consultar valor</a></div>
+        </article>
+        <article class="plan">
+          <p class="plan__tipo">Pessoas e casais</p>
+          <h3>Ensaio</h3><p>Ensaio pessoal, casal ou gestação.</p>
+          <ul><li>1 filme do ensaio</li><li>20 fotos editadas</li><li>1 vídeo para Reels</li></ul>
+          <div class="plan__rodape"><span class="plan__preco">Sob consulta</span><a class="link" href="https://wa.me/5581993697338?text=Ol%C3%A1%2C%20Iris!%20Quero%20saber%20o%20valor%20do%20pacote%20Ensaio." target="_blank" rel="noopener">Consultar valor</a></div>
+        </article>
+        <article class="plan">
+          <p class="plan__tipo">Festas e eventos</p>
+          <h3>Celebração</h3><p>Aniversários, chás e casamentos.</p>
+          <ul><li>Cobertura em filme e fotos</li><li>Filme resumo da festa</li><li>1 vídeo para Reels</li></ul>
+          <div class="plan__rodape"><span class="plan__preco">Sob consulta</span><a class="link" href="https://wa.me/5581993697338?text=Ol%C3%A1%2C%20Iris!%20Quero%20saber%20o%20valor%20do%20pacote%20Celebra%C3%A7%C3%A3o." target="_blank" rel="noopener">Consultar valor</a></div>
+        </article>
+        <article class="plan">
+          <p class="plan__tipo">Empresas</p>
+          <h3>Marca</h3><p>Montado a partir da sua ideia.</p>
+          <ul><li>Vídeos de produto ou serviço</li><li>Conteúdo para redes</li><li>Roteiro pensado junto</li></ul>
+          <div class="plan__rodape"><span class="plan__preco">Sob medida</span><a class="link" href="https://wa.me/5581993697338?text=Ol%C3%A1%2C%20Iris!%20Quero%20um%20or%C3%A7amento%20para%20a%20minha%20marca." target="_blank" rel="noopener">Pedir orçamento</a></div>
+        </article>
+      </div>
+      <div class="terms"><span><b>30% de entrada</b> reserva a data</span><span><b>Cartão</b> sem acréscimo</span><span><b>Outras cidades:</b> deslocamento à parte</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. CONTATO: painel final que "fecha a cena" ============ -->
+  <section class="section" id="contato" aria-labelledby="cont-h">
+    <div class="wrap">
+      <div class="contato-painel">
+        <div>
+          <p class="eyebrow">Contato</p>
+          <h2 class="h2" id="cont-h">Vamos criar a sua <em>próxima cena</em>?</h2>
+          <p class="intro">A Iris e equipe cuidam de tudo, da ideia à entrega: filme, fotos editadas e um vídeo pronto para postar. Conte a data, a cidade e o que você imagina.</p>
+          <ul class="garantias"><li>Filme e fotos editadas</li><li>Vídeo pronto para Reels</li><li>Atende outras cidades</li></ul>
+          <div class="actions"><a class="btn" data-contato href="https://wa.me/5581993697338?text=Ol%C3%A1%2C%20Iris!%20Conheci%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20produ%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Entre em contato</a></div>
+        </div>
+        <div class="contato-arte"><img class="adesivo" style="--tilt:6deg" src="img/adesivo-mao-camera.webp" alt="" width="560" height="660" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer>
+  <a class="logo" href="#sobre" aria-label="Íris Filmakker, voltar ao início">
+    <img src="img/logo-marca-marfim.png" alt="" width="631" height="478">
+    <span class="logo__nome" aria-hidden="true"><b>ÍRIS</b><small>FILMAKKER</small></span>
+  </a>
+  <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#categorias">Categorias</a><a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></nav>
+  <div class="social">
+    <a href="https://www.instagram.com/filmaker.iris/" target="_blank" rel="noopener" aria-label="Instagram @filmaker.iris"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+    <a href="mailto:irisfilmaker@gmail.com" aria-label="E-mail irisfilmaker@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+  </div>
+  <small>© 2026 Iris Filmmaker · Seu projeto, meu olhar criativo.</small>
+  <!-- Crédito de quem criou o site -->
+  <p class="credito">Site criado por <a href="https://www.instagram.com/_carlos_wesley1/" target="_blank" rel="noopener">Carlos Wesley</a></p>
+</footer>
+
+<!-- Botão flutuante do WhatsApp (o JS mostra e esconde) -->
+<a class="wa is-hidden" href="https://wa.me/5581993697338?text=Ol%C3%A1%2C%20Iris!%20Conheci%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20produ%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Conversar com a Iris no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Fale comigo</span></a>
+
+<!-- Lightbox: recebe a foto ou o vídeo clicado -->
+<dialog id="lb" aria-label="Foto ampliada"><button class="close" type="button" aria-label="Fechar">×</button><div class="lb-body"></div></dialog>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

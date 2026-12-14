@@ -1,0 +1,389 @@
+/* =====================================================================
+   IRIS FILMMAKER · style.css
+   ---------------------------------------------------------------------
+   Como este arquivo está organizado (de cima para baixo):
+     1. Tokens ............ cores, fontes, espaçamentos e curva de movimento
+     2. Base .............. reset, corpo, links, foco do teclado
+     3. Peças comuns ...... .wrap, .section, rótulo com fio, botões, adesivos
+     4. Cabeçalho ......... logo central, menu dos dois lados, menu do celular
+     5. Sobre ............. as duas fotos sobrepostas + texto
+     6. Categorias ........ ícones + aglomerado de três fotos
+     7. Trabalhos ......... galeria por categoria, vídeos, claquete
+     8. Serviços .......... painel com os quatro pacotes
+     9. Contato ........... painel final com a mão segurando a câmera
+    10. Rodapé
+    11. Botão flutuante do WhatsApp
+    12. Lightbox (foto/vídeo ampliado)
+    13. Movimento (entrada da abertura) e "reduzir movimento"
+    14. Telas menores: tablet, celular em pé e celular deitado
+
+   Regra da casa: todo espaçamento usa os tokens --s1 a --s7, para o
+   ritmo ser o mesmo na página inteira. Nada fica por cima de texto:
+   os adesivos ocupam espaço próprio no layout ou ficam sobre fotos.
+   ===================================================================== */
+
+
+/* ---------- 1. TOKENS ---------- */
+:root {
+  /* Cores: o azul da logo da Iris (mais fundo) + um azul acinzentado apagado */
+  --noite: #0b1426;    /* fundo principal */
+  --ardosia: #16223a;  /* faixas alternadas e painéis */
+  --ardosia-2: #1c2a45;/* painel um tom acima da faixa (serviços, contato) */
+  --linha: #2a3852;    /* fios e bordas */
+  --marfim: #fdedde;   /* títulos e botão principal */
+  --texto: #c9cfdb;    /* texto corrido */
+  --nevoa: #8f9ab0;    /* rótulos e textos de apoio */
+  --areia: #d4b483;    /* dourado da logo: só em fios, ícones e destaques */
+
+  --serif: "Cormorant Garamond", Georgia, serif;   /* títulos */
+  --sans: "Manrope", system-ui, sans-serif;        /* texto */
+
+  --wrap: 1200px;                       /* largura máxima do conteúdo */
+  --gut: clamp(20px, 4vw, 40px);        /* margem lateral */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px; --s7: 144px;
+  --raio: 20px;                         /* cantos dos painéis */
+
+  /* Curva "ease-out" forte (padrão Emil Kowalski): começa rápido, assenta suave */
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--noite); color: var(--texto);
+  font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* nada pode criar rolagem lateral */
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--marfim); margin: 0; line-height: 1.08; letter-spacing: -.01em; }
+p { margin: 0; }
+/* foco visível só para quem navega pelo teclado */
+:focus-visible { outline: 2px solid var(--areia); outline-offset: 3px; border-radius: 4px; }
+/* link "pular para o conteúdo": escondido até receber o foco */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--marfim); color: var(--noite); padding: 8px 16px; }
+.skip:focus { left: 8px; }
+/* trava a rolagem do fundo quando o menu do celular está aberto */
+body.menu-aberto { overflow: hidden; }
+
+
+/* ---------- 3. PEÇAS COMUNS ---------- */
+.wrap { width: min(100% - 2 * var(--gut), var(--wrap)); margin-inline: auto; }
+.section { padding-block: var(--s6); }
+.band { background: var(--ardosia); }
+
+/* rótulo pequeno com um fio dourado antes (como na referência) */
+.eyebrow { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s3); font-size: 13px; font-weight: 500; letter-spacing: .06em; color: var(--nevoa); }
+.eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--areia); }
+/* fio dourado de separação abaixo dos títulos */
+.rule { width: min(260px, 60%); height: 1px; margin: var(--s4) 0; background: var(--areia); opacity: .6; }
+.h1 { font-size: clamp(38px, 5vw, 60px); }
+.h2 { font-size: clamp(32px, 4vw, 48px); }
+
+/* Botão principal: um só estilo no site inteiro.
+   Hover clareia; ao clicar, "afunda" 3% (resposta física ao toque). */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 28px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--marfim); color: var(--noite); font: 600 15px/1 var(--sans); text-decoration: none;
+  transition: transform 160ms var(--ease), background-color 200ms ease;
+}
+.btn:hover { background: #fff; }
+.btn:active { transform: scale(.97); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+/* Link de texto: o sublinhado "desenha" da esquerda para a direita no hover */
+.link {
+  font-weight: 500; color: var(--marfim); text-decoration: none; padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 260ms var(--ease);
+}
+.link:hover { background-size: 100% 1px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); margin-top: var(--s4); }
+
+/* Adesivos (recortes estilo colagem). A inclinação vem de --tilt no HTML.
+   Uma sombra suave "descola" o adesivo do fundo. */
+.adesivo { display: block; height: auto; rotate: var(--tilt, 0deg); filter: drop-shadow(0 14px 22px rgb(0 0 0 / .45)); pointer-events: none; user-select: none; }
+
+
+/* ---------- 4. CABEÇALHO ---------- */
+.top { position: relative; z-index: 20; padding-block: var(--s2); border-bottom: 1px solid var(--linha); }
+.top .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s3); }
+.top nav { display: flex; gap: var(--s4); }
+.top nav:last-of-type { justify-content: flex-end; }
+.top nav a { font-size: 14px; font-weight: 500; color: var(--texto); text-decoration: none; transition: color 200ms ease; }
+.top nav a:hover { color: var(--marfim); }
+
+/* Logo montada em HTML: o símbolo (imagem) + o nome em texto de verdade.
+   Assim "FILMAKKER" fica nítido em qualquer tela (na imagem original ele
+   ficava minúsculo). A grafia com dois K é proposital, igual à logo. */
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--marfim); }
+.logo img { height: 46px; width: auto; }
+.logo__nome { display: grid; line-height: 1; }
+.logo__nome b { font: 500 22px/1 var(--serif); letter-spacing: .34em; margin-right: -.34em; }
+.logo__nome small { margin-top: 6px; font: 600 10.5px/1 var(--sans); letter-spacing: .42em; color: var(--areia); }
+
+/* Botão do menu (só aparece no celular) */
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--linha); border-radius: 50%; background: transparent; color: var(--marfim); cursor: pointer; justify-self: end; place-items: center; transition: border-color 200ms ease, transform 160ms var(--ease); }
+.menu-btn:active { transform: scale(.95); }
+.menu-btn svg { width: 18px; height: 18px; }
+.menu-btn .x { display: none; }
+.menu-btn[aria-expanded="true"] .x { display: block; }
+.menu-btn[aria-expanded="true"] .tres { display: none; }
+
+/* Folha do menu no celular: cobre a tela, rola se precisar (celular deitado) */
+.menu-sheet {
+  position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; justify-content: center; gap: var(--s4);
+  padding: 96px var(--gut) var(--s4); background: var(--noite); overflow-y: auto;
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity 220ms ease, transform 300ms var(--ease), visibility 0s linear 300ms;
+}
+.menu-sheet.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 220ms ease, transform 300ms var(--ease); }
+.menu-sheet ul { list-style: none; margin: 0; padding: 0; }
+.menu-sheet li a { display: flex; align-items: center; justify-content: space-between; min-height: 56px; border-bottom: 1px solid var(--linha); font: 400 28px/1 var(--serif); color: var(--marfim); text-decoration: none; }
+.menu-sheet li a::after { content: "→"; font: 400 16px/1 var(--sans); color: var(--areia); }
+.menu-sheet .btn { align-self: flex-start; }
+
+
+/* ---------- 5. SOBRE (abertura) ---------- */
+.about { position: relative; overflow: clip; }
+/* o símbolo da Iris bem apagado ao fundo, como marca-d'água */
+.about::before { content: ""; position: absolute; right: -120px; top: 40px; width: 620px; height: 470px; background: url(../img/logo-marca-marfim.png) center / contain no-repeat; opacity: .035; pointer-events: none; }
+.about .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s6); align-items: center; }
+
+/* Composição das fotos: um quadrado onde cada peça tem posição fixa em %.
+   .a = retrato (atrás, à direita) · .b = Iris filmando (à frente, embaixo)
+   .duo__adesivo = câmera com estrela no canto vazio de cima, inclinada */
+.duo { position: relative; aspect-ratio: 1; }
+.duo figure { position: absolute; margin: 0; overflow: hidden; background: var(--ardosia); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); }
+.duo figure img { width: 100%; height: 100%; object-fit: cover; }
+.duo .a { right: 0; top: 0; width: 66%; aspect-ratio: 4 / 5; }
+.duo .b { left: 0; bottom: 0; width: 50%; aspect-ratio: 332 / 366; outline: 10px solid var(--noite); }
+.duo__adesivo { position: absolute; left: 0; top: 4%; width: 36%; z-index: 2; }
+
+.about .lead { font-size: 18px; max-width: 46ch; }
+.about .sign { margin-top: var(--s3); font: italic 400 24px/1.3 var(--serif); color: var(--marfim); }
+
+
+/* ---------- 6. CATEGORIAS ---------- */
+.cats .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s6); align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.cat svg { width: 40px; height: 40px; margin-bottom: var(--s2); fill: none; stroke: var(--areia); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.cat h3 { margin-bottom: 6px; font-size: 24px; }
+.cat p { font-size: 15px; line-height: 1.6; color: var(--nevoa); }
+
+/* Aglomerado: três fotos com posições fixas; no hover a foto sobe 3px e vem para frente */
+.cluster { position: relative; aspect-ratio: 600 / 560; }
+.cluster a { position: absolute; display: block; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .75); transition: transform 300ms var(--ease); }
+.cluster a:hover { transform: translateY(-3px); z-index: 3; }
+.cluster img { width: 100%; height: 100%; object-fit: cover; transition: scale 500ms var(--ease); }
+.cluster a:hover img { scale: 1.03; }
+.cluster .c1 { left: 4%; top: 0; width: 62%; aspect-ratio: 760 / 560; z-index: 1; }
+.cluster .c2 { right: 0; top: 30%; width: 44%; aspect-ratio: 4 / 5; z-index: 2; }
+.cluster .c3 { left: 0; bottom: 0; width: 50%; aspect-ratio: 620 / 520; z-index: 2; }
+.cluster .tag { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgb(11 20 38 / .82); font-size: 13px; font-weight: 500; color: var(--marfim); }
+
+
+/* ---------- 7. TRABALHOS ---------- */
+/* Cabeçalho da galeria: título + claquete lado a lado (a claquete tem
+   lugar próprio na linha, então nunca cobre o título) e o texto à direita */
+.gallery-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s5); }
+.gallery-head__titulo { display: flex; align-items: center; gap: var(--s3); }
+.gallery-head__titulo .adesivo { width: 92px; flex: none; }
+.gallery-head > p { max-width: 44ch; color: var(--nevoa); }
+
+.chapter + .chapter { margin-top: var(--s5); }
+.chapter-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s3); padding-bottom: var(--s2); border-bottom: 1px solid var(--linha); }
+.chapter-head h3 { font-size: 28px; }
+.chapter-head span { font-size: 13px; color: var(--nevoa); white-space: nowrap; }
+
+/* Grade de 4 colunas com respiro igual; cada peça 4:5 */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+.tile { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; background: var(--ardosia); cursor: zoom-in; }
+.tile img, .tile video { width: 100%; height: 100%; object-fit: cover; transition: scale 500ms var(--ease); }
+.tile:hover img, .tile:hover video { scale: 1.03; }   /* zoom leve dentro da moldura */
+.tile.is-video { cursor: pointer; }
+.tile .badge { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgb(11 20 38 / .82); font: 500 13px/1 var(--sans); color: var(--marfim); }
+.tile .badge i { width: 7px; height: 7px; border-radius: 50%; background: #e5534b; }  /* bolinha de "gravando" */
+.tile .play { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--marfim); transition: transform 200ms var(--ease); }
+.tile:hover .play { transform: scale(1.06); }
+.tile .play svg { width: 14px; height: 14px; margin-left: 2px; fill: var(--noite); }
+
+
+/* ---------- 8. SERVIÇOS E PACOTES ---------- */
+/* Os quatro pacotes ficam dentro de um painel com borda e cantos
+   arredondados (antes estavam "soltos" na faixa). O Essencial ganha
+   um fio dourado no topo e o selo "Mais pedido". */
+.servicos-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); }
+.servicos-head > p { max-width: 40ch; color: var(--nevoa); }
+.plans {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--s5); border: 1px solid var(--linha); border-radius: var(--raio); background: var(--ardosia-2); overflow: hidden;
+}
+.plan { position: relative; display: flex; flex-direction: column; padding: var(--s4) var(--s3) var(--s3); transition: background-color 300ms ease; }
+.plan + .plan { border-left: 1px solid var(--linha); }
+.plan:hover { background: rgb(255 255 255 / .025); }
+.plan--destaque::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--areia); }
+.plan__tipo { display: flex; align-items: center; justify-content: space-between; gap: var(--s1); min-height: 26px; font-size: 13px; font-weight: 500; color: var(--areia); }
+.plan__selo { padding: 4px 10px; border: 1px solid rgb(212 180 131 / .5); border-radius: 999px; font-size: 12px; color: var(--marfim); white-space: nowrap; }
+.plan h3 { margin: var(--s1) 0 6px; font-size: 32px; }
+.plan > p { min-height: 3.2em; font-size: 15px; color: var(--nevoa); }
+.plan ul { margin: var(--s3) 0; padding: 0; list-style: none; font-size: 15px; }
+.plan li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.plan li::before { content: ""; flex: none; width: 5px; height: 5px; margin-top: .7em; border-radius: 50%; background: var(--areia); }
+.plan__rodape { margin-top: auto; padding-top: var(--s2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s2); }
+.plan__preco { font: 400 22px/1.2 var(--serif); color: var(--marfim); }
+.plan__rodape .link { font-size: 14px; }
+/* condições de pagamento: uma faixa fina, dentro do mesmo painel visual */
+.terms { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); margin-top: var(--s3); font-size: 15px; color: var(--nevoa); }
+.terms span { display: flex; align-items: center; gap: 10px; }
+.terms span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--areia); }
+.terms b { font-weight: 500; color: var(--marfim); }
+
+
+/* ---------- 9. CONTATO ---------- */
+/* Painel final com vida: fundo em degradê do azul acinzentado para o
+   azul da Iris, brilho dourado bem suave no canto e a "mão com a câmera"
+   numa coluna própria (fecha a cena sem cobrir o texto). */
+.contato-painel {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: var(--s4);
+  padding: var(--s5); border: 1px solid var(--linha); border-radius: calc(var(--raio) + 8px); overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgb(212 180 131 / .14), transparent 60%),
+    linear-gradient(135deg, var(--ardosia-2), var(--noite) 70%);
+}
+/* marca-d'água do símbolo, bem apagada, no canto esquerdo de baixo */
+.contato-painel::before { content: ""; position: absolute; left: -60px; bottom: -80px; width: 340px; height: 260px; background: url(../img/logo-marca-marfim.png) center / contain no-repeat; opacity: .04; pointer-events: none; }
+.contato-painel > * { position: relative; }
+.contato-painel h2 { margin-bottom: var(--s3); }
+.contato-painel h2 em { font-style: italic; color: var(--areia); }
+.contato-painel .intro { max-width: 48ch; font-size: 18px; }
+/* três garantias curtas, com fio dourado */
+.garantias { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: var(--s3) 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--nevoa); }
+.garantias li { display: flex; align-items: center; gap: 8px; }
+.garantias li::before { content: ""; width: 16px; height: 1px; background: var(--areia); }
+.contato-arte { display: grid; place-items: center; }
+.contato-arte .adesivo { width: min(100%, 320px); }
+
+
+/* ---------- 10. RODAPÉ ---------- */
+footer { padding-block: var(--s5) var(--s4); border-top: 1px solid var(--linha); text-align: center; padding-inline: var(--s3); }
+footer .logo { justify-content: center; }
+footer .logo img { height: 56px; }
+footer .logo__nome b { font-size: 26px; }
+footer .logo__nome small { font-size: 11px; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s3); margin: var(--s3) 0; font-size: 14px; }
+footer nav a { color: var(--texto); text-decoration: none; padding: 10px 0; }
+footer nav a:hover { color: var(--marfim); }
+.social { display: flex; justify-content: center; gap: var(--s2); }
+.social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--linha); border-radius: 50%; transition: border-color 200ms ease, transform 160ms var(--ease); }
+.social a:hover { border-color: var(--areia); }
+.social a:active { transform: scale(.95); }
+.social svg { width: 18px; height: 18px; fill: var(--marfim); }
+footer small { display: block; margin-top: var(--s3); font-size: 13px; color: var(--nevoa); }
+/* crédito do criador do site: discreto, o nome sublinha ao passar o mouse */
+footer .credito { margin: var(--s1) 0 0; font-size: 12px; color: var(--nevoa); letter-spacing: .02em; }
+footer .credito a { color: var(--texto); text-decoration: none; display: inline-block; padding: 12px 4px; border-bottom: 1px solid transparent; background: linear-gradient(var(--areia),var(--areia)) 0 calc(100% - 10px)/0 1px no-repeat; transition: background-size 300ms var(--ease), color 200ms ease; }
+footer .credito a:hover { color: var(--marfim); background-size: 100% 1px; }
+
+
+/* ---------- 11. BOTÃO FLUTUANTE DO WHATSAPP ---------- */
+/* Fica escondido (.is-hidden) na abertura, no contato e no rodapé:
+   o JS decide. Assim ele nunca cobre o texto nem repete um botão visível. */
+.wa {
+  position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 50;
+  display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 18px 0 16px; border-radius: 999px;
+  background: #25d366; color: #0b1426; text-decoration: none; font: 600 15px/1 var(--sans);
+  box-shadow: 0 12px 32px -8px rgb(0 0 0 / .55);
+  transition: transform 200ms var(--ease), opacity 200ms ease;
+}
+.wa svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.wa:hover { transform: translateY(-2px); }
+.wa:active { transform: scale(.97); }
+.wa.is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+
+/* ---------- 12. LIGHTBOX ---------- */
+dialog { max-width: min(92vw, 1100px); max-height: 90vh; padding: 0; border: 0; background: transparent; }
+dialog::backdrop { background: rgb(5 10 20 / .9); }
+dialog img, dialog video { width: auto; max-height: 86vh; margin: auto; }
+dialog .close { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border: 1px solid var(--linha); border-radius: 50%; background: var(--noite); color: var(--marfim); font: 400 26px/1 var(--sans); cursor: pointer; }
+dialog[open] { animation: pop 240ms var(--ease); }
+@keyframes pop { from { opacity: 0; transform: scale(.97); } }
+
+
+/* ---------- 13. MOVIMENTO ---------- */
+/* Só a abertura entra, uma vez, no carregamento. Os itens sobem 14px em
+   sequência com intervalos que diminuem (parece uma onda, não um metrônomo). */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes cola { from { opacity: 0; transform: translateY(10px) scale(.92); } }  /* adesivo "colando" */
+.enter > * { animation: rise 700ms var(--ease) both; }
+.enter > :nth-child(2) { animation-delay: 90ms; }
+.enter > :nth-child(3) { animation-delay: 160ms; }
+.enter > :nth-child(4) { animation-delay: 220ms; }
+.enter > :nth-child(5) { animation-delay: 270ms; }
+.enter > :nth-child(6) { animation-delay: 310ms; }
+.duo .a { animation: rise 800ms var(--ease) both; }
+.duo .b { animation: rise 800ms var(--ease) 140ms both; }
+.duo__adesivo { animation: cola 700ms var(--ease) 420ms both; }
+/* quem pede "reduzir movimento" no sistema vê tudo parado e pronto */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+/* ---------- 14. TELAS MENORES ---------- */
+/* Tablet (até 960px): as divisões viram uma coluna; galeria em 2 colunas */
+@media (max-width: 960px) {
+  .about .wrap, .cats .wrap { grid-template-columns: 1fr; gap: var(--s5); }
+  .duo { width: 100%; max-width: 520px; }
+  .cluster { width: 100%; max-width: 560px; justify-self: center; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .plans { grid-template-columns: 1fr 1fr; }
+  .plan:nth-child(3) { border-left: 0; }
+  .plan:nth-child(n+3) { border-top: 1px solid var(--linha); }
+  .contato-painel { grid-template-columns: 1fr minmax(0, 220px); padding: var(--s4); }
+}
+
+/* Celular (até 720px): menu vira botão, pacotes em uma coluna,
+   adesivo do contato vai para cima do título */
+@media (max-width: 720px) {
+  :root { --s6: 72px; --s5: 48px; }
+  .about::before { display: none; }
+  .top .wrap { grid-template-columns: 1fr auto; }
+  .top nav { display: none; }
+  .menu-btn { display: grid; }
+  .logo img { height: 40px; }
+  .logo__nome b { font-size: 19px; }
+  .grid2 { gap: var(--s3) var(--s2); }
+  .cat svg { width: 32px; height: 32px; }
+  .cat h3 { font-size: 21px; }
+  .gallery-head__titulo .adesivo { width: 68px; }
+  .plans { grid-template-columns: 1fr; }
+  .plan + .plan, .plan:nth-child(3) { border-left: 0; border-top: 1px solid var(--linha); }
+  .plan > p { min-height: 0; }
+  .terms { justify-content: flex-start; flex-direction: column; }
+  .contato-painel { grid-template-columns: 1fr; padding: var(--s4) var(--s3); }
+  .contato-arte { order: -1; justify-items: start; }
+  .contato-arte .adesivo { width: 150px; }
+  .wa { width: 56px; padding: 0; justify-content: center; }
+  .wa span { display: none; }
+  footer { padding-bottom: 112px; }   /* espaço para o botão flutuante */
+}
+
+/* Celular deitado (pouca altura): menos respiro vertical e fotos menores,
+   para a abertura caber sem nada se sobrepor */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --s6: 56px; --s5: 40px; }
+  .duo { max-width: 380px; }
+  .menu-sheet { justify-content: flex-start; padding-top: 80px; }
+  .menu-sheet li a { min-height: 48px; font-size: 24px; }
+}
+
+/* Telas bem estreitas (até 380px): categorias em uma coluna */
+@media (max-width: 380px) {
+  .grid2 { grid-template-columns: 1fr; }
+}
